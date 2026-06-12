@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Hasna ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ffd6e7,#ffeef5);
+overflow:hidden;
+}
+
+.screen{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{display:flex;}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+width:90%;
+max-width:420px;
+}
+
+img{
+width:120px;
+height:120px;
+border-radius:20px;
+object-fit:cover;
+}
+
+h1{
+color:#8b355d;
+font-size:22px;
+margin:15px 0;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+}
+
+#yesBtn{
+background:#ff5fa2;
+color:white;
+}
+
+#noBtn{
+background:#b47cff;
+color:white;
+position:absolute;
+}
+
+.food button{
+margin:5px;
+background:#fff;
+border:1px solid #ccc;
+}
+
+.food button.active{
+background:#ff5fa2;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+<div class="card">
+<img src="/mnt/data/7E90C897-B882-40F5-B8F6-60D3AA7B93D8.jpeg">
+<h1>Hasna 💕 will you go on a date with me?</h1>
+
+<div style="position:relative;height:120px;">
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 💔</button>
+</div>
+</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+<div class="card">
+<h1>Yay! ❤️ Pick a date</h1>
+<input type="date" id="date">
+<br><br>
+<button onclick="next2()">Continue ➜</button>
+</div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+<div class="card">
+<h1>What should we eat? 🍽️</h1>
+<div class="food">
+<button onclick="food(this)">Pizza 🍕</button>
+<button onclick="food(this)">Burger 🍔</button>
+<button onclick="food(this)">Sushi 🍣</button>
+<button onclick="food(this)">Italian 🍝</button>
+<button onclick="food(this)">Steak 🥩</button>
+<button onclick="food(this)">Surprise 🎁</button>
+</div>
+<br>
+<button onclick="next3()">Finish ➜</button>
+</div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+<div class="card">
+<h1>🎉 Date Confirmed 🎉</h1>
+<p id="finalText"></p>
+<br>
+<h3>💖 Marwane is waiting for that day 💖</h3>
+</div>
+</div>
+
+<script>
+
+let noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+let x = Math.random() * (window.innerWidth - 100);
+let y = Math.random() * (window.innerHeight - 100);
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+noBtn.style.position = "fixed";
+});
+
+document.getElementById("yesBtn").onclick = () => {
+document.getElementById("s1").classList.remove("active");
+document.getElementById("s2").classList.add("active");
+};
+
+function next2(){
+document.getElementById("s2").classList.remove("active");
+document.getElementById("s3").classList.add("active");
+}
+
+let selectedFood = "";
+
+function food(btn){
+document.querySelectorAll(".food button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+selectedFood = btn.innerText;
+}
+
+function next3(){
+let date = document.getElementById("date").value;
+
+document.getElementById("s3").classList.remove("active");
+document.getElementById("s4").classList.add("active");
+
+document.getElementById("finalText").innerHTML =
+"📅 Date: " + date + "<br>🍽️ Food: " + selectedFood +
+"<br><br>Glad to hear that Hasna ❤️<br>Waiting for our day together...";
+}
+</script>
+
+</body>
+</html>
